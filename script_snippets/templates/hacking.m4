@@ -25,7 +25,9 @@ SINGLE_USER
 
 dnl Generate multi user enter functions
 forloop(`i', `1', `21', `ENTER_LAYER(`user-i', `
-    if (WA.player.tags.includes("hacking")) {
+    if (WA.player.tags.includes("hacking-guest")) {
+        singleUser("kali-test-" + (i+9).toString(), "Press on SPACE to open the workplace");
+    } else if (WA.player.tags.includes("hacking")) {
     	singleUser(WA.player.id, "Press on SPACE to open the workplace", "/ctf/?token=" + WA.player.userRoomToken);
     }')
 ')
